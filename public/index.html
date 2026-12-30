@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StockNexa POS</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/dashboard-overrides.css?v=0816">
+  <link rel="stylesheet" href="/sale-v4.css">
+  <link rel="stylesheet" href="/bank-v5.css?v=0.8.19">
+  <link rel="stylesheet" href="/purchase-v4.css">
+  <link rel="stylesheet" href="/sale-v5.css">
+  <link rel="stylesheet" href="/modules-v6.css">
+  <link rel="stylesheet" href="/compact-layout-v1.css">
+</head>
+<body>
+  <main id="loginView" class="login-page">
+    <section class="login-card" aria-labelledby="loginTitle">
+      <div class="brand-mark">DE</div>
+      <p class="eyebrow">LOCAL NETWORK POS</p>
+      <h1 id="loginTitle">StockNexa</h1>
+      <p class="muted">Sign in to continue to your shop dashboard.</p>
+      <form id="loginForm">
+        <label>Username<input name="username" autocomplete="username" value="admin" required></label>
+        <label>Password<input type="password" name="password" autocomplete="current-password" value="admin123" required></label>
+        <p class="form-error" id="loginError" role="alert"></p>
+        <button type="submit">Login to POS <span>→</span></button>
+      </form>
+      <p class="hint">First login: <strong>admin</strong> / <strong>admin123</strong></p>
+    </section>
+  </main>
+
+  <main id="dashboardView" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand"><span>DE</span><div><b>StockNexa</b><small>Parts POS</small></div></div>
+      <nav id="mainNav">
+        <a class="menu-link active" data-page="Main Dashboard" href="#dashboard">▦ <span>Main Dashboard</span></a>
+        <a class="menu-link" data-page="Sale" href="#sale">▣ <span>Sale</span></a>
+        <a class="menu-link" data-page="Sale Return" href="#sale-return">↩ <span>Sale Return</span></a>
+        <details class="menu-group"><summary>▣ <span>Banks</span><i>⌄</i></summary><div class="submenu"><a class="menu-link" data-page="Banks" href="#banks">Add Banks</a><a class="menu-link" data-page="Bank Balance" href="#bank-balance">Bank Balance</a><a class="menu-link" data-page="Bank Balance Transfer" href="#bank-balance-transfer">Bank Balance Transfer</a></div></details>
+        <details class="menu-group"><summary>◈ <span>Products</span><i>⌄</i></summary><div class="submenu"><a class="menu-link" data-page="Product Category" href="#product-category">Product Category</a><a class="menu-link" data-page="Maker" href="#maker">Maker</a><a class="menu-link" data-page="Products List" href="#products-list">Products List</a></div></details>
+        <details class="menu-group"><summary>♙ <span>Supplier</span><i>⌄</i></summary><div class="submenu"><a class="menu-link" data-page="Suppliers List" href="#suppliers">Suppliers List</a><a class="menu-link" data-page="Purchase History" href="#supplier-purchase-history">Purchase History</a><a class="menu-link" data-page="Supplier Purchase History" href="#supplier-specific-history">Supplier Purchase History</a><a class="menu-link" data-page="Supplier Paid" href="#supplier-paid">Supplier Paid</a></div></details>
+        <details class="menu-group"><summary>♧ <span>Customers</span><i>⌄</i></summary><div class="submenu"><a class="menu-link" data-page="Customers List" href="#customers-list">Customers List</a><a class="menu-link" data-page="Customer Sale History" href="#customer-sale-history">Customer Sale History</a><a class="menu-link" data-page="Customer Register" href="#customer-register">Customer Register</a><a class="menu-link" data-page="Customer Sale Products" href="#customer-sale-products">Customer Sale Products</a><a class="menu-link" data-page="Customers Collections" href="#customers-collections">Customers Collections</a><a class="menu-link" data-page="Customers Credit Sales" href="#customers-credit-sales">Customers Credit Sales</a></div></details>
+        <details class="menu-group"><summary>◷ <span>Expense</span><i>⌄</i></summary><div class="submenu"><a class="menu-link" data-page="Expenses" href="#expenses">Expenses</a><a class="menu-link" data-page="Expense Categories" href="#expense-categories">Expense Categories</a></div></details>
+        <details class="menu-group"><summary>▤ <span>Accounts</span><i>⌄</i></summary><div class="submenu"><a class="menu-link" data-page="Shop Assets" href="#shop-assets">Shop Assets</a><a class="menu-link" data-page="Owner Drawings" href="#owner-drawings">Owner Drawings</a><a class="menu-link" data-page="Capital" href="#capital">Capital</a><a class="menu-link" data-page="Accounting Setup" href="#accounting-setup">Accounting Setup / Opening Balances</a><a class="menu-link" data-page="Party Opening Balances" href="#party-opening-balances">Customer / Supplier Opening Balances</a><a class="menu-link" data-page="General Ledger" href="#general-ledger">General Ledger</a><a class="menu-link" data-page="Inventory Valuation" href="#inventory-valuation">Inventory Valuation</a><a class="menu-link" data-page="Bank Reconciliation" href="#bank-reconciliation">Bank Reconciliation</a><a class="menu-link" data-page="Asset Depreciation" href="#asset-depreciation">Asset Depreciation</a><a class="menu-link" data-page="Bad Debt Provision" href="#bad-debt-provision">Bad Debt Provision</a><a class="menu-link" data-page="Tax Entries" href="#tax-entries">Tax Entries</a><a class="menu-link" data-page="Accounting Audit" href="#accounting-audit">Accounting Audit</a></div></details>
+        <details class="menu-group"><summary>▤ <span>Purchase</span><i>⌄</i></summary><div class="submenu"><a class="menu-link" data-page="Purchase" href="#purchase">Purchase</a><a class="menu-link" data-page="Purchase Return" href="#purchase-return">Purchase Return</a><a class="menu-link" data-page="Purchase History" href="#purchase-history">Purchase History</a><a class="menu-link" data-page="Purchase Return History" href="#purchase-return-history">Purchase Return History</a><a class="menu-link" data-page="Product Purchase History" href="#product-purchase-history">Product Purchase History</a></div></details>
+        <details class="menu-group"><summary>▥ <span>Stock</span><i>⌄</i></summary><div class="submenu"><a class="menu-link" data-page="Stock" href="#stock">Stock</a><a class="menu-link" data-page="Low Stock" href="#low-stock">Low Stock</a><a class="menu-link" data-page="Price List" href="#price-list">Price List</a><a class="menu-link" data-page="All Stock" href="#all-stock">All Stock</a><a class="menu-link" data-page="Products Low Stock" href="#products-low-stock">Products Low Stock</a><a class="menu-link" data-page="Stock Expiry" href="#stock-expiry">Stock Expiry</a><a class="menu-link" data-page="Zero Stock" href="#zero-stock">Zero Stock</a><a class="menu-link" data-page="Stock Adjustment" href="#stock-adjustment">Stock Adjustment</a><a class="menu-link" data-page="Stock Adjustment Report" href="#stock-adjustment-report">Stock Adjustment Report</a><a class="menu-link" data-page="Replacement" href="#replacement">Replacement</a><a class="menu-link" data-page="Replacement Report" href="#replacement-report">Replacement Report</a></div></details>
+        <details class="menu-group"><summary>▧ <span>Reports</span><i>⌄</i></summary><div class="submenu"><a class="menu-link" data-page="Sale History" href="#sale-history">Sale History</a><a class="menu-link" data-page="User Sale History" href="#user-sale-history">User Sale History</a><a class="menu-link" data-page="Shift Sale History" href="#shift-sale-history">Shift Sale History</a><a class="menu-link" data-page="Category Sale History" href="#category-sale-history">Category Sale History</a><a class="menu-link" data-page="Product Sale History" href="#product-sale-history">Product Sale History</a><a class="menu-link" data-page="Sale Category" href="#sale-category">Sale Category</a><a class="menu-link" data-page="Products Report" href="#products-report">Products</a><a class="menu-link" data-page="Sale Category Summary" href="#sale-category-summary">Sale Category Summary</a><a class="menu-link" data-page="Sale Return History" href="#sale-return-history">Sale Return History</a><a class="menu-link" data-page="Sale Product Discount" href="#sale-product-discount">Sale Product Discount</a><a class="menu-link" data-page="Sale Payments" href="#sale-payments">Sale Payments</a><a class="menu-link" data-page="Sale Slip" href="#sale-slip">Sale Slip</a><a class="menu-link" data-page="Cash States" href="#cash-states">Cash States</a><a class="menu-link" data-page="Cash In Hand" href="#cash-in-hand">Cash In Hand</a><a class="menu-link" data-page="Profit &amp; Loss" href="#profit-loss">Profit &amp; Loss</a><a class="menu-link" data-page="Balance Sheet" href="#balance-sheet">Balance Sheet</a><a class="menu-link" data-page="Product Wise Profit" href="#product-wise-profit">Product Wise Profit</a><a class="menu-link" data-page="Customer Wise Profit" href="#customer-wise-profit">Customer Wise Profit</a><a class="menu-link" data-page="Product Aging" href="#product-aging">Product Aging</a></div></details>
+        <details class="menu-group"><summary>♚ <span>Users</span><i>⌄</i></summary><div class="submenu"><a class="menu-link" data-page="Users" href="#users">Users</a><a class="menu-link" data-page="User Permissions" href="#user-permissions">User Permissions</a></div></details>
+        <a class="menu-link" data-page="Settings" href="#settings">⚙ <span>Settings</span></a>
+      </nav>
+      <button class="logout" id="logoutButton">⇥ Logout</button>
+    </aside>
+    <section class="workspace dashboard-workspace">
+      <header class="topbar"><b>STOCKNEXA BUSINESS MANAGEMENT</b><div class="bar-date" id="dashboardDate"></div><div class="top-user"><span id="userInitial"></span><b>ADMIN</b></div><span id="userName" class="sr-only"></span><span id="userFullName" class="sr-only"></span><span id="userRole" class="sr-only"></span></header>
+      <section class="dashboard-content">
+        <div class="page-heading"><div><p class="eyebrow" id="pageLabel">DASHBOARD</p><h1 id="pageTitle">Dashboard</h1></div></div>
+        <nav class="dashboard-shortcuts" aria-label="Dashboard shortcuts">
+          <button type="button" data-quick-page="Purchase"><span>Purchases</span></button>
+          <button type="button" data-quick-page="Sale"><span>Sales</span></button>
+          <button type="button" data-quick-page="Replacement"><span>Replace</span></button>
+          <button type="button" data-quick-page="Sale Payments"><span>Payments</span></button>
+          <button type="button" data-quick-page="Customers Collections"><span>Receipts</span></button>
+          <button type="button" data-quick-page="General Ledger"><span>Ledger</span></button>
+          <button type="button" data-quick-page="Customers Credit Sales"><span>Outstanding</span></button>
+          <button type="button" data-quick-page="User Sale History"><span>Sale Rep.</span></button>
+          <button type="button" data-quick-page="Stock"><span>Stock</span></button>
+          <button type="button" data-quick-page="Quotation"><span>Quotation</span></button>
+        </nav>
+        <form class="date-filter dashboard-range-filter" id="dashboardFilter">
+          <label>From Date<input id="fromDate" type="date"></label>
+          <label>To Date<input id="toDate" type="date"></label>
+          <button type="submit">Search</button>
+        </form>
+        <section class="pos-stat-grid">
+          <article><span class="stat-icon">♟</span><h2>Visited Customer</h2><strong id="dashboardVisitedCustomers">0</strong></article>
+          <article><span class="stat-icon">▦</span><h2>Purchase</h2><strong id="dashboardPurchase">0</strong></article>
+          <article><span class="stat-icon">▦</span><h2>Purchase Return</h2><strong id="dashboardPurchaseReturn">0</strong></article>
+          <article><span class="stat-icon">▦</span><h2>Sale</h2><strong id="dashboardSale">0</strong></article>
+          <article><span class="stat-icon">▦</span><h2>Sale Return</h2><strong id="dashboardSaleReturn">0</strong></article>
+          <article><span class="stat-icon">▰</span><h2>Customer Balance</h2><strong id="dashboardCustomerBalance">0</strong></article>
+          <article><span class="stat-icon">▣</span><h2>Customer Collected</h2><strong id="dashboardCollection">0</strong></article>
+          <article><span class="stat-icon">▣</span><h2>Expenses</h2><strong id="dashboardExpenses">0</strong></article>
+        </section>
+        <section class="dashboard-tables">
+          <article><h2>Recent Invoices</h2><div class="table-scroll"><table><thead><tr><th>Type</th><th>Date</th><th>Invoice #</th><th>Total Amount</th></tr></thead><tbody id="dashboardRecentRows"><tr><td colspan="4" class="empty-cell">No invoices for this period</td></tr></tbody></table></div></article>
+          <article><h2>Top Sale Products</h2><div class="table-scroll"><table><thead><tr><th>#</th><th>Product Name</th><th>Qty.</th><th>Amount</th></tr></thead><tbody id="dashboardTopProductRows"><tr><td colspan="4" class="empty-cell">No sales for this period</td></tr></tbody></table></div></article>
+        </section>
+        <section id="moduleView" class="module-view hidden"></section>
+      </section>
+    </section>
+  </main>
+  <script src="/app.js?v=0.1.0"></script>
+  <script src="/remaining-modules-v6.js"></script>
+</body>
+</html>

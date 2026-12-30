@@ -1,0 +1,160 @@
+/* Sale search layering and quotation workflow */
+.sale-card {
+  overflow: visible;
+}
+
+.sale-card .sale-head,
+.sale-card .sale-tool-panel {
+  position: relative;
+  overflow: visible;
+}
+
+.sale-card .sale-head {
+  z-index: 20;
+}
+
+.sale-card .sale-tool-panel {
+  z-index: 10;
+}
+
+.sale-card .ajax-field {
+  position: relative;
+  isolation: isolate;
+  z-index: 1;
+}
+
+.sale-card .ajax-field:focus-within {
+  z-index: 100;
+}
+
+.sale-card .ajax-results {
+  z-index: 1000;
+  top: calc(100% + 3px);
+  max-height: 280px;
+  overflow-y: auto;
+  border: 1px solid #78c4d2;
+  border-radius: 3px;
+  box-shadow: 0 10px 24px #16354435;
+}
+
+.sale-card .ajax-results .ajax-result {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  padding: 9px 11px;
+  border: 0;
+  border-bottom: 1px solid #dcebf0;
+  border-radius: 0;
+  background: #fff;
+  color: #163544;
+  font: inherit;
+  line-height: 1.25;
+  text-align: left;
+  white-space: normal;
+}
+
+.sale-card .ajax-results .ajax-result:last-child {
+  border-bottom: 0;
+}
+
+.sale-card .ajax-results .ajax-result.is-keyboard-active {
+  background: #e7f8fb;
+  color: #0f4855;
+  outline: 2px solid #65bdce;
+  outline-offset: -2px;
+}
+
+.sale-card .ajax-results .ajax-result b,
+.sale-card .ajax-results .ajax-result small {
+  display: block;
+  white-space: normal;
+}
+
+.sale-card .ajax-results .ajax-result small {
+  margin-top: 3px;
+  color: #58737e;
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.sale-card .ajax-results .ajax-empty {
+  padding: 10px 11px;
+  background: #fff;
+}
+
+.sale-card.quotation-mode .sale-payment-fields {
+  display: none;
+}
+
+.sale-card.quotation-mode .sale-payment-strip {
+  grid-template-columns: minmax(360px, 1fr) auto;
+}
+
+.sale-card .save-quotation {
+  background: #5b4ba7;
+}
+
+.sale-card .move-quotation {
+  background: #087c52;
+}
+
+.sale-card .cash-sale {
+  background: #087c52;
+}
+
+.sale-card .credit-sale {
+  background: #8a5a13;
+}
+
+.sale-card.quotation-history-active .sale-head,
+.sale-card.quotation-history-active #saleMessage,
+.sale-card.quotation-history-active .sale-items-table,
+.sale-card.quotation-history-active .sale-payment-strip {
+  display: none;
+}
+
+.sale-card.quotation-history-active .sale-tool-panel {
+  margin-bottom: 0;
+}
+
+@media (max-width: 960px) {
+  .sale-card.quotation-mode .sale-payment-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .sale-card .ajax-results {
+    max-height: 220px;
+  }
+}
+
+/* Keep the invoice form hidden while Recent Invoices or Quotation History is open. */
+.sale-card.quotation-history-active .sale-head,
+.sale-card.quotation-history-active #saleMessage,
+.sale-card.quotation-history-active .sale-items-table,
+.sale-card.quotation-history-active .sale-payment-strip,
+.sale-card.quotation-history-active .sale-bottom { display:none!important; }
+.sale-card .sale-tool-panel { min-width:0; max-width:100%; overflow-x:auto; box-sizing:border-box; }
+.sale-card .sale-tool-panel .data-table { max-width:100%; overflow-x:auto; }
+.sale-invoice-actions { display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
+
+/* Sale Return follows the same compact product-entry layout as Sale Invoice. */
+.sale-return-card .sale-return-head {
+  grid-template-columns: minmax(220px, 2fr) minmax(150px, 1.4fr) minmax(85px, .65fr) minmax(110px, .8fr) auto;
+  align-items: end;
+}
+.sale-return-card .sale-return-head label input[readonly] { background: #f5f8fa; }
+.sale-return-card .sale-return-head button { min-height: 36px; }
+.sale-return-card .sale-return-summary { grid-template-columns: minmax(230px, 1fr) minmax(160px, .65fr) auto; }
+.sale-return-card .sale-return-summary .sale-totals-grid { grid-template-columns: repeat(2, minmax(110px, 1fr)); }
+.sale-return-card .sale-return-summary .sale-payment-fields { grid-template-columns: minmax(150px, 1fr); }
+.sale-return-card .sale-return-summary .sale-actions { display: flex; gap: 7px; justify-content: flex-end; }
+.sale-return-card .sale-return-summary .sale-actions button { min-width: 115px; }
+.sale-return-card .sale-items-table input { width: 82px; min-width: 72px; }
+@media (max-width: 900px) {
+  .sale-return-card .sale-return-head { grid-template-columns: repeat(2, minmax(140px, 1fr)); }
+  .sale-return-card .sale-return-summary { grid-template-columns: 1fr; }
+}

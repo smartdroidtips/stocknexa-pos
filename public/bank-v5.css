@@ -1,0 +1,156 @@
+.bank-module-card {
+  display: grid;
+  gap: 14px;
+}
+
+.bank-page-form,
+.bank-transfer-form {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(150px, 1fr)) auto;
+  gap: 10px;
+  align-items: end;
+}
+
+.bank-page-form label,
+.bank-transfer-form label {
+  display: grid;
+  gap: 5px;
+  color: #526273;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.bank-page-form input,
+.bank-transfer-form input,
+.bank-transfer-form select {
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 8px;
+  border: 1px solid #cfdde3;
+  background: #fff;
+  color: #243b4e;
+  font: inherit;
+}
+
+.bank-page-form button,
+.bank-transfer-form button,
+#refreshBankBalances {
+  min-height: 36px;
+  padding: 8px 12px;
+  border-radius: 2px;
+  background: #078bb8;
+  white-space: nowrap;
+}
+
+.bank-page-form .form-error,
+.bank-transfer-form .form-error {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.bank-transfer-form {
+  grid-template-columns: repeat(4, minmax(150px, 1fr)) minmax(185px, 1.35fr) auto;
+}
+
+.bank-transfer-note {
+  min-width: 0;
+}
+
+.bank-balance-note {
+  padding: 9px 11px;
+  border-left: 3px solid #079abd;
+  background: #edf9fc;
+  color: #45616e;
+  font-size: 12px;
+}
+
+.bank-account-detail {
+  display: block;
+  margin-top: 3px;
+  color: #71818b;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.bank-credit {
+  color: #087c52;
+}
+
+.bank-debit {
+  color: #b6483c;
+}
+
+.sale-panel-heading .sale-panel-actions,
+.sale-invoice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: flex-end;
+}
+
+.sale-link-action {
+  display: inline-block;
+  padding: 7px 10px;
+  border-radius: 2px;
+  background: #157347;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: normal;
+  text-decoration: none;
+}
+
+.sale-link-action.preview-link {
+  background: #078bb8;
+}
+
+.sale-invoice-actions {
+  min-width: 220px;
+}
+
+.sale-invoice-actions .table-action {
+  margin: 0;
+}
+
+@media (max-width: 1280px) {
+  .bank-page-form,
+  .bank-transfer-form {
+    grid-template-columns: repeat(3, minmax(160px, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .bank-page-form,
+  .bank-transfer-form {
+    grid-template-columns: 1fr;
+  }
+
+  .sale-panel-heading .sale-panel-actions,
+  .sale-invoice-actions {
+    justify-content: flex-start;
+  }
+}
+/* Add Banks sortable column headers */
+.bank-module-card .bank-sort{appearance:none;border:0;background:transparent;color:inherit;font:inherit;font-weight:700;padding:4px 2px;cursor:pointer;white-space:nowrap;width:100%;text-align:left}
+.bank-module-card .bank-sort:hover,.bank-module-card .bank-sort:focus{color:#ffdf00;text-decoration:underline;outline:0}
+
+/* Bank Balance Transfer sortable headers */
+.bank-module-card .table-sort-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  padding: 4px 2px;
+  cursor: pointer;
+  white-space: nowrap;
+  width: 100%;
+  text-align: left;
+}
+.bank-module-card .table-sort-btn:hover,
+.bank-module-card .table-sort-btn:focus-visible {
+  color: #ffdf00;
+  text-decoration: underline;
+  outline: 0;
+}

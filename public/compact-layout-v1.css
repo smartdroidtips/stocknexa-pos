@@ -1,0 +1,161 @@
+/* v0.8.0: reclaim vertical space without changing the sidebar/menu */
+.topbar { display: none !important; }
+.dashboard-workspace { padding-top: 0 !important; }
+.dashboard-content { padding-top: 0 !important; }
+/* Remove the large page-title strip (including the Sale title shown above invoices). */
+.page-heading { display: none !important; }
+/* Keep dashboard date controls available even though the title strip is hidden. */
+#dashboardFilter { display: flex; align-items: end; flex-wrap: wrap; gap: 8px 12px; margin: 8px 0 12px; padding: 0 8px; }
+#dashboardFilter label { gap: 3px; font-size: 11px; }
+#dashboardFilter input { padding: 5px 7px; min-height: 29px; }
+#dashboardFilter button { padding: 7px 11px; min-height: 29px; }
+/* Compact shared invoice/module spacing so more rows and fields fit above the fold. */
+.module-view { margin-top: 0 !important; }
+.module-card, .module-card.module-card, .sale-card, .purchase-v4, .sale-panel, .purchase-card { margin-top: 0 !important; }
+.module-card { padding: 10px !important; }
+.module-card-head { padding: 0 0 7px !important; margin-bottom: 7px !important; }
+.module-card-head h2, .sale-card h2, .purchase-v4 .purchase-card-head h2 { font-size: 16px !important; }
+.module-card-head p { margin: 2px 0 0 !important; font-size: 11px !important; }
+.sale-card, .purchase-v4 { padding: 9px !important; }
+.sale-card .sale-head, .sale-panel-heading, .purchase-v4 .purchase-card-head { margin-bottom: 6px !important; padding-bottom: 5px !important; }
+.sale-card label, .purchase-v4 label, .module-card label { gap: 3px !important; font-size: 11px !important; }
+.sale-card input, .sale-card select, .sale-card textarea,
+.purchase-v4 input, .purchase-v4 select, .purchase-v4 textarea,
+.module-card input, .module-card select, .module-card textarea { min-height: 30px !important; padding: 5px 7px !important; font-size: 12px !important; }
+.sale-card button, .purchase-v4 button, .module-card button { min-height: 30px; padding: 6px 9px; font-size: 12px; }
+.sale-card table th, .sale-card table td,
+.purchase-v4 table th, .purchase-v4 table td,
+.module-card table th, .module-card table td { padding: 6px 7px !important; }
+.sale-card table, .purchase-v4 table, .module-card table { font-size: 12px; }
+.sale-card .sale-summary, .sale-card .sale-payment-grid, .sale-card .sale-totals { gap: 6px !important; }
+/* Do not alter .sidebar, its navigation, width, scroll area, or menu item styling. */
+@media (max-width: 720px) {
+  #dashboardFilter { padding: 0 8px; }
+  .module-card { padding: 7px !important; }
+}
+
+/* v0.8.1: compact the highlighted sale totals/payment area; sidebar untouched. */
+.sale-card .sale-payment-strip {
+  padding: 6px !important;
+  gap: 6px !important;
+  grid-template-columns: minmax(300px, 1.15fr) minmax(320px, 1.35fr) 108px !important;
+  align-items: center !important;
+}
+.sale-card .sale-totals-grid { gap: 4px !important; }
+.sale-card .sale-totals-grid > div {
+  padding: 5px 7px !important;
+  gap: 2px !important;
+  min-height: 48px;
+}
+.sale-card .sale-totals-grid span { font-size: 10px !important; line-height: 1.15; }
+.sale-card .sale-totals-grid b { font-size: 12px !important; line-height: 1.2; }
+.sale-card .sale-payment-fields { gap: 5px 7px !important; }
+.sale-card .sale-payment-fields label { gap: 2px !important; font-size: 10px !important; }
+.sale-card .sale-payment-fields input,
+.sale-card .sale-payment-fields select {
+  min-height: 28px !important;
+  height: 28px !important;
+  padding: 4px 6px !important;
+  font-size: 11px !important;
+}
+.sale-card .sale-actions { min-width: 0 !important; gap: 4px !important; }
+.sale-card .sale-actions button {
+  min-height: 28px !important;
+  height: 28px !important;
+  padding: 4px 7px !important;
+  font-size: 11px !important;
+  line-height: 1.1 !important;
+}
+@media (max-width: 1000px) {
+  .sale-card .sale-payment-strip {
+    grid-template-columns: minmax(260px, 1fr) minmax(280px, 1fr) 100px !important;
+  }
+}
+@media (max-width: 760px) {
+  .sale-card .sale-payment-strip { grid-template-columns: 1fr !important; }
+  .sale-card .sale-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* v0.8.2: compact sale invoice totals/payment summary into tight rows,
+   with the primary invoice actions immediately below. Sidebar/menu untouched. */
+.sale-card .sale-payment-strip {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 5px !important;
+  padding: 5px !important;
+  margin-top: 4px !important;
+  align-items: stretch !important;
+}
+.sale-card .sale-totals-grid {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+  min-width: 0;
+}
+.sale-card .sale-totals-grid > div {
+  display: flex !important;
+  min-width: 0;
+  min-height: 37px !important;
+  padding: 4px 6px !important;
+  gap: 2px !important;
+  justify-content: center;
+  border-radius: 2px !important;
+}
+.sale-card .sale-totals-grid span {
+  font-size: 10px !important;
+  line-height: 1.1 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sale-card .sale-totals-grid b {
+  font-size: 12px !important;
+  line-height: 1.15 !important;
+  white-space: nowrap;
+}
+.sale-card .sale-payment-fields {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 4px 7px !important;
+  align-items: end;
+}
+.sale-card .sale-payment-fields label {
+  min-width: 0;
+  gap: 2px !important;
+  font-size: 10px !important;
+  line-height: 1.1 !important;
+}
+.sale-card .sale-payment-fields input,
+.sale-card .sale-payment-fields select {
+  width: 100%;
+  min-width: 0;
+  min-height: 27px !important;
+  height: 27px !important;
+  padding: 3px 6px !important;
+  font-size: 11px !important;
+}
+.sale-card .sale-actions {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 5px !important;
+  width: 100%;
+  margin-top: 1px;
+}
+.sale-card .sale-actions button {
+  width: 100%;
+  min-width: 0;
+  min-height: 29px !important;
+  height: 29px !important;
+  padding: 4px 8px !important;
+  font-size: 11px !important;
+  line-height: 1.1 !important;
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .sale-card .sale-totals-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .sale-card .sale-payment-fields { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 520px) {
+  .sale-card .sale-totals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .sale-card .sale-actions { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}

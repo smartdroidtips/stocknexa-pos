@@ -1,0 +1,64 @@
+.sidebar{background:#0e1b37!important;padding:20px 10px!important}.sidebar-brand{padding:5px 10px 28px!important}.sidebar-brand>span{background:#3369dd!important}.sidebar nav{gap:7px!important}.sidebar a,.menu-group summary{font-size:13px!important;padding:11px 12px!important}.menu-group:hover>summary,.menu-group[open]>summary,.sidebar a.active,.sidebar a:hover{background:#263c70!important}.submenu{border-left-color:#3b4a6d!important}.topbar{height:60px!important;background:#078db7!important;padding:0 24px!important}.topbar>b{font-size:14px!important;white-space:nowrap}.bar-date{position:absolute;left:50%;transform:translateX(-50%);background:#f3f8fa;color:#58707c;padding:8px 12px;font-size:12px}.top-user{margin-left:auto;height:60px;min-width:156px;justify-content:center;padding:0 17px!important;background:#0781aa;display:flex;align-items:center;gap:15px}.top-user>span{width:30px;height:30px}.top-user>b{font-size:18px}.page-heading{display:flex;align-items:center;height:52px;padding:0 12px!important}.page-heading h1{font-size:19px!important}.date-filter{margin-left:auto;display:flex!important;align-items:center!important;gap:20px!important;padding:0!important}.date-filter label{display:grid!important;grid-template-columns:auto 160px;align-items:center;gap:10px!important;white-space:nowrap}.date-filter input{height:36px}.date-filter button{height:33px}.pos-stat-grid{margin-top:20px!important;gap:37px 16px!important;padding:0 0 22px!important}.pos-stat-grid article{min-height:118px!important}.dashboard-content{padding:8px!important}@media(max-width:720px){.bar-date{display:none}.topbar>b{font-size:11px!important}.top-user{min-width:62px}.top-user>b{display:none}.page-heading{height:auto;align-items:flex-start;padding:10px!important}.date-filter{margin:10px 0 0!important;justify-content:flex-start;flex-wrap:wrap}.date-filter label{grid-template-columns:1fr}.sidebar-brand{padding-left:5px!important}}
+.pos-stat-grid .stat-icon{display:none}.pos-stat-grid article{padding:16px 12px!important;min-height:98px!important}.pos-stat-grid h2{margin:3px 0 8px!important}
+.module-view{padding:18px 0}.module-card,.module-empty{background:#fff;border:1px solid #d9e3e8;border-radius:5px;padding:20px}.module-card-head h2,.module-empty h2{margin:0;font-size:18px}.module-card-head p,.module-empty p{font-size:13px;color:#657883}.entry-form{display:grid;grid-template-columns:1fr 1fr auto;gap:13px;align-items:end;padding:18px 0}.entry-form label{display:grid;gap:6px;font-size:13px}.entry-form input{height:36px;border:1px solid #ccd8de;padding:8px;font:inherit}.entry-form button{height:36px;border-radius:0;background:#04acc4}.entry-form .form-error{grid-column:1/-1;margin:0;color:#078645}.data-table table{width:100%;border-collapse:collapse;font-size:13px}.data-table th{background:#078bb8;color:#fff;text-align:left;padding:9px}.data-table td{padding:9px;border-bottom:1px solid #e5ecef}@media(max-width:720px){.entry-form{grid-template-columns:1fr}.entry-form button{width:100%}}
+.product-form{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr auto;gap:11px;align-items:end;padding:18px 0}.product-form label{display:grid;gap:6px;font-size:12px}.product-form input,.product-form select{height:36px;border:1px solid #ccd8de;padding:7px;font:inherit;min-width:0}.product-form button{height:36px;border-radius:0;background:#04acc4}.product-form .form-error{grid-column:1/-1;margin:0;color:#078645}@media(max-width:1050px){.product-form{grid-template-columns:repeat(3,1fr)}}@media(max-width:720px){.product-form{grid-template-columns:1fr}.product-form button{width:100%}}
+.purchase-top{display:grid;grid-template-columns:1.3fr .9fr 1.6fr .7fr 1fr 1fr auto;gap:10px;align-items:end;padding:17px 0}.purchase-top label{display:grid;gap:6px;font-size:12px}.purchase-top input,.purchase-top select{height:36px;border:1px solid #ccd8de;padding:7px;font:inherit;min-width:0}.purchase-top button,.purchase-footer button{height:36px;border-radius:0;background:#04acc4}.purchase-footer{display:flex;justify-content:flex-end;align-items:center;gap:25px;padding-top:16px}.purchase-footer strong{font-size:16px}@media(max-width:1100px){.purchase-top{grid-template-columns:repeat(3,1fr)}}@media(max-width:720px){.purchase-top{grid-template-columns:1fr}.purchase-top button{width:100%}.purchase-footer{justify-content:space-between}}
+.purchase-inline{width:86px;height:30px;border:1px solid #bfcdd3;padding:4px;font:inherit}
+.page-heading.module-mode .date-filter{display:none!important}.table-action{height:29px!important;padding:4px 8px!important;margin-right:5px;border-radius:3px!important;font-size:12px!important;background:#2186c3!important}.delete-category{background:#d94a4a!important}
+.dashboard-workspace{margin:0!important;align-self:stretch!important}
+.dashboard-quick-actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}.dashboard-quick-actions button{border:0;border-radius:9px;padding:11px 16px;background:#087f9f;color:#fff;font-weight:700;cursor:pointer}.dashboard-quick-actions button:hover{filter:brightness(.92)}.module-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.module-card-actions button{cursor:pointer}
+/* Dashboard shortcuts: compact ribbon matching the supplied dashboard reference. */
+.dashboard-shortcuts{display:flex;align-items:stretch;gap:0;flex-wrap:nowrap;width:100%;margin:0 0 16px;overflow-x:auto;border:1px solid #0b83b0;border-radius:3px;background:#f7fbfd;scrollbar-width:thin}
+.dashboard-shortcuts button{flex:1 0 auto;min-width:86px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;padding:8px 10px;border:0;border-right:1px solid #0b83b0;border-radius:0;background:#f8fbfd;color:#064f86;font:inherit;cursor:pointer;white-space:nowrap}
+.dashboard-shortcuts button:last-child{border-right:0}
+.dashboard-shortcuts button span{font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.dashboard-shortcuts button small{font-size:10px;line-height:1.2;color:#607887;font-weight:400}
+.dashboard-shortcuts button:hover,.dashboard-shortcuts button:focus-visible{background:#e2f3f8;color:#043c6d;outline:2px solid #078db7;outline-offset:-2px}
+.dashboard-shortcuts button:nth-child(3n){border-right-color:#0b83b0}
+@media(max-width:900px){.dashboard-shortcuts{flex-wrap:wrap}.dashboard-shortcuts button{flex:1 0 20%;border-bottom:1px solid #d2e4ec}}
+@media(max-width:560px){.dashboard-shortcuts button{flex:1 0 33.333%;min-width:100px}}
+
+/* Dashboard v0.8.10: date/time belongs in the top navigation only; shortcuts stay clean. */
+.dashboard-shortcuts button small,[data-shortcut-date]{display:none!important}
+.dashboard-range-filter{display:flex;align-items:end;justify-content:flex-start;flex-wrap:wrap;gap:10px 14px;margin:0 0 14px!important;padding:10px 12px!important;background:#fff;border:1px solid #d5e4eb;border-radius:4px}
+.dashboard-range-filter label{display:grid!important;grid-template-columns:auto 150px!important;align-items:center;gap:8px!important;font-size:12px!important}
+.dashboard-range-filter input{height:32px!important;min-width:0}
+.dashboard-range-filter button{height:32px!important;padding:6px 14px!important}
+@media(max-width:720px){.dashboard-range-filter label{grid-template-columns:1fr!important}.dashboard-range-filter{align-items:stretch}.dashboard-range-filter button{width:100%}}
+
+/* v0.8.11: clean dashboard top navigation and unnumbered shortcuts */
+.dashboard-workspace>.topbar{position:relative;display:flex;align-items:center;min-height:60px;background:#078db7;color:#fff;padding:0 24px;box-sizing:border-box}
+.dashboard-workspace>.topbar .bar-date{display:block;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;background:#f3f8fa;color:#284e62;border:1px solid #d5e7ef;border-radius:5px;padding:8px 14px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.dashboard-shortcuts button span{font-size:13px;font-weight:600;text-decoration:none}
+.dashboard-shortcuts button{min-height:42px}
+@media(max-width:720px){.dashboard-workspace>.topbar{padding:0 10px}.dashboard-workspace>.topbar .bar-date{position:static;transform:none;margin-left:auto;margin-right:8px;font-size:11px;padding:6px}.dashboard-shortcuts button{min-width:95px}}
+
+/* v0.8.12: force the dashboard date/time navigation to remain visible. */
+#dashboardView .dashboard-workspace>header.topbar{
+  display:flex!important;visibility:visible!important;opacity:1!important;
+  position:relative!important;z-index:5!important;width:100%!important;
+  min-height:60px!important;height:60px!important;box-sizing:border-box!important;
+  align-items:center!important;justify-content:flex-start!important;
+  background:#078db7!important;color:#fff!important;margin:0!important;
+  padding:0 24px!important;overflow:visible!important;
+}
+#dashboardView .dashboard-workspace>header.topbar>.bar-date#dashboardDate{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  position:absolute!important;left:50%!important;top:50%!important;
+  transform:translate(-50%,-50%)!important;margin:0!important;
+  white-space:nowrap!important;z-index:6!important;
+  background:#f3f8fa!important;color:#284e62!important;
+  border:1px solid #d5e7ef!important;border-radius:5px!important;
+  padding:8px 14px!important;font-size:13px!important;font-weight:600!important;
+  line-height:1.2!important;font-variant-numeric:tabular-nums!important;
+}
+#dashboardView .dashboard-workspace>header.topbar>.top-user{margin-left:auto!important;display:flex!important;visibility:visible!important}
+@media(max-width:720px){
+ #dashboardView .dashboard-workspace>header.topbar{padding:0 10px!important}
+ #dashboardView .dashboard-workspace>header.topbar>.bar-date#dashboardDate{position:static!important;transform:none!important;margin-left:auto!important;margin-right:8px!important;font-size:11px!important;padding:6px!important}
+}
+
+/* v0.8.13: remove the dashboard date/time top bar as requested; keep shortcut ribbon. */
+#dashboardView .dashboard-workspace>header.topbar{display:none!important}
+/* Dashboard date filter must stay hidden when showModule() marks it hidden. */
+.dashboard-range-filter.hidden{display:none!important}
